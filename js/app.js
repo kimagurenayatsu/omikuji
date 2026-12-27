@@ -137,3 +137,4 @@ app.addEventListener('click', e => {
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden && onMotion && !drawn) goStart(); });
 goStart();
+for (const k of ['oh', 'rub']) new Image().src = MEN[k]; // 結果の絵を、先に読んでおく
