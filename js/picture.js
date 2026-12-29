@@ -44,7 +44,7 @@ async function makePicture(f, isYear) {
   x.lineJoin = 'round'; x.textAlign = 'center'; x.beginPath(); burstPoints(540, 226, 518, 186, 22, .83).forEach((p, i) => x[i ? 'lineTo' : 'moveTo'](...p)); x.closePath(); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = R; x.lineWidth = 11; x.stroke();
   const z = Math.min(196, 780 / f.name.length), ny = 250 + z * .38;
   x.fillStyle = K; x.font = `42px ${D}`; x.fillText(isYear ? '2027年の運勢' : '遊びで引いた運勢', 540, 216 - z * .5);
-  x.font = `${z}px ${D}`; for (const [col, lw] of [[K, 26], ['#ffd21f', 12]]) { x.strokeStyle = col; x.lineWidth = lw; x.strokeText(f.name, 540, ny); } x.fillStyle = R; x.fillText(f.name, 540, ny);
+  x.font = `${z}px ${D}`; for (const [col, lw] of [[K, 40], ['#fff', 24]]) { x.strokeStyle = col; x.lineWidth = lw; x.strokeText(f.name, 540, ny); } x.fillStyle = R; x.fillText(f.name, 540, ny);
   // 男のセリフ
   x.fillStyle = R; x.fillRect(24, top, 1032, h); x.fillStyle = '#fff'; x.fillRect(38, top + 14, 1004, h - 28); x.textAlign = 'left';
   let y = top + 40 + a * .88; x.fillStyle = R; x.font = `${a}px ${D}`; for (const l of sl) { x.fillText(l, 66, y); y += a * 1.3; }

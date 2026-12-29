@@ -9,8 +9,8 @@ const stopTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
 // ---------- 画面 ----------
 const man = k => `<img class="man" src="${MEN[k]}" alt="">`;
-// 重ねぶちの文字（外側から、えび茶と白）
-const F = 'font-family="Dela Sub, sans-serif" text-anchor="middle" stroke-linejoin="round"';
+// 重ねぶちの文字（外側から、えび茶と白）。太さは400にする（太字のままだと、Safariが字をさらに太らせてつぶれる）
+const F = 'font-family="Dela Sub, sans-serif" font-weight="400" text-anchor="middle" stroke-linejoin="round"';
 const layered = (t, at, w1, w2, mid = '#fff') => `<text ${at} ${F} stroke="#7a0010" stroke-width="${w1}">${t}</text><text ${at} ${F} stroke="${mid}" stroke-width="${w2}">${t}</text><text ${at} ${F}>${t}</text>`;
 const burst = (cx, cy, rx, ry, n, k) => `M${burstPoints(cx, cy, rx, ry, n, k).map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}Z`;
 const coin = (n, css) => `<img class="coin c${n}" src="images/koban.svg" alt="" style="${css}">`;
@@ -32,7 +32,7 @@ function vStart(note = '') {
 function vResult() {
   const { fortune: f, isYear } = now, y = yearFortune(), z = Math.min(80, 304 / f.name.length);
   return `<div class="sheet result"><div class="maku"></div>
-  <h1 tabindex="-1" aria-label="${f.name}"><svg viewBox="0 0 390 184" aria-hidden="true" fill="#d3121f"><path d="${burst(195, 92, 186, 88, 22, .83)}" fill="#fff" stroke="#d3121f" stroke-width="5" stroke-linejoin="round"/><text x="195" y="${(88 - z * .5).toFixed(1)}" font-size="17" ${F} fill="#7a0010">${isYear ? '2027年の運勢' : '遊びで引いた運勢'}</text>${layered(f.name, `x="195" y="${(101 + z * .38).toFixed(1)}" font-size="${z.toFixed(1)}"`, 10, 5, '#ffd21f')}</svg></h1>
+  <h1 tabindex="-1" aria-label="${f.name}"><svg viewBox="0 0 390 184" aria-hidden="true" fill="#d3121f"><path d="${burst(195, 92, 186, 88, 22, .83)}" fill="#fff" stroke="#d3121f" stroke-width="5" stroke-linejoin="round"/><text x="195" y="${(88 - z * .5).toFixed(1)}" font-size="17" ${F} fill="#7a0010">${isYear ? '2027年の運勢' : '遊びで引いた運勢'}</text>${layered(f.name, `x="195" y="${(101 + z * .38).toFixed(1)}" font-size="${z.toFixed(1)}"`, 15, 9)}</svg></h1>
   <div class="stage">${fans}${coin(6, 'left:2%;top:10%;rotate:-20deg')}${coin(7, 'right:2%;top:9%;rotate:24deg')}${man('oh')}</div>
   <section class="talk"><h2>${parts(f.shout)}</h2><p>${parts(f.body)}</p></section>
   <div class="red acts"><button class="gold" data-do="share">この運勢を見せる</button><button class="line" data-do="picture">画像を保存する</button></div>
