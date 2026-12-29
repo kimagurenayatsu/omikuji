@@ -1,4 +1,6 @@
+/* 太い見出しの漢字は、つぶれて読みにくいので M PLUS 1p にする */
 @font-face{font-family:"Dela Sub";src:url(../fonts/dela-sub.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Dela Sub";src:url(../fonts/mplus-sub.woff2) format("woff2");font-display:swap;unicode-range:U+4E00-9FFF,U+3005}
 @font-face{font-family:"Zen Sub";src:url(../fonts/zen-sub.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--red:#d3121f;--dk:#7a0010;--gold:linear-gradient(120deg,#fff6b8,#f6c431 32%,#d28f10 54%,#ffe88a 72%,#c47f0a);--u:min(100vw,60vh,560px);--u:min(100vw,60svh,560px)}
 *{box-sizing:border-box;margin:0}

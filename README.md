@@ -4,4 +4,4 @@
 
 https://kimagurenayatsu.github.io/omikuji/
 
-文字の形（フォント）は Dela Gothic One と Zen Kaku Gothic New（SIL Open Font License 1.1）から、使う文字だけを抜き出したもの。
+文字の形（フォント）は Dela Gothic One（かなと数字）、M PLUS 1p（大きな漢字）、Zen Kaku Gothic New（SIL Open Font License 1.1）から、使う文字だけを抜き出したもの。
