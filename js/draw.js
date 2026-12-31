@@ -1,6 +1,6 @@
 'use strict';
 // 運勢を選ぶ・覚える。最初の1回が「今年の運勢」として残る
-const YEAR = 2027, STORE = 'usanku-' + YEAR;
+const YEAR = 2027, STORE = 'usanku-' + YEAR + '-1'; // 名前を変えると、覚えた運勢がまっさらになる
 function loadBook() {
   try { const b = JSON.parse(localStorage.getItem(STORE)); if (b && Array.isArray(b.recent)) return b; } catch (e) { /* 読めない時は、まっさらから */ }
   return { first: null, recent: [] };
